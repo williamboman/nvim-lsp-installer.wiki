@@ -25,7 +25,7 @@ end
 ```
 
 ## Overriding the default LSP server options
-Not all LSPs are created equally and it may be necessary to override their default settings. This is particularly common with general servers like `efm`.
+Not all LSP servers are created equally and it may be necessary to override their default settings. This is particularly common with general servers like `efm`.
 
 ```lua
 local lsp_installer = require("nvim-lsp-installer")
