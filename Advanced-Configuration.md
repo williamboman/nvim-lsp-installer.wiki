@@ -1,10 +1,5 @@
 This page sets out some useful snippets of code which you can use to advance your configuration of `nvim-lsp-installer`.
 
-## 📖 Table of contents
-  - [Automatically install LSP servers](#automatically-install-lsp-servers)
-  - [Overriding the default LSP server options](#overriding-the-default-LSP-server-options)
-
-
 ## Automatically install LSP servers
 It may be helpful to ensure that all of your desired LSP servers are installed automatically when you load Neovim. To accomplish this, place the following code **before the on_server_ready function** within your LSP config:
 ```lua
