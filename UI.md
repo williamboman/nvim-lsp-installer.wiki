@@ -1,3 +1,5 @@
+## Changing the floating window to a side window
+
 To make the `:LspInstallInfo` window behave like a normal window instead of a self-closing floating window, you can include the following snippet in your personal configuration:
 
 
