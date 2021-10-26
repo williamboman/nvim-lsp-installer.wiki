@@ -13,5 +13,5 @@ endfunction
 autocmd FileType lsp-installer wincmd L | call s:deregister_autocmd()
 
 " For a left-aligned window
-" autocmd FileType lsp-installer wincmd L | call s:deregister_autocmd()
+" autocmd FileType lsp-installer wincmd H | call s:deregister_autocmd()
 ```
