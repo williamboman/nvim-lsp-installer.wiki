@@ -37,7 +37,8 @@ local servers = {
 
 lsp_installer.on_server_ready(function(server)
 	-- Specify the default options which we'll use for pyright and solargraph
-	-- Note: These are automatically setup from nvim-lspconfig. See https://github.com/neovim/nvim-lspconfig/blob/master/CONFIG.md
+	-- Note: These are automatically setup from nvim-lspconfig.
+        -- See https://github.com/neovim/nvim-lspconfig/blob/master/doc/server_configurations.md
 	local default_opts = {
 		on_attach = on_attach,
 		capabilities = capabilities,
