@@ -36,8 +36,8 @@ local function on_attach(client, bufnr)
 end
 
 local enhance_server_opts = {
-  -- Provide settings that should only apply to the "eslintls" server
-  ["eslintls"] = function(opts)
+  -- Provide settings that should only apply to the "eslint" server
+  ["eslint"] = function(opts)
     opts.settings = {
       format = {
         enable = true,
