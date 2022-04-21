@@ -28,6 +28,8 @@ local function installer(ctx)
 end
 ```
 
+**Refer to the source code for all managers [here](https://github.com/williamboman/nvim-lsp-installer/tree/main/lua/nvim-lsp-installer/core/managers), and their tests [here](https://github.com/williamboman/nvim-lsp-installer/blob/main/tests/core/managers/).**
+
 ## Installers that only leverage external package managers
 
 If you have custom servers that only leverage an existing package manager (npm, pip3, etc.), the changes you need to do will be very simple.
