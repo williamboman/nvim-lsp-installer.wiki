@@ -1,5 +1,7 @@
 This document is intended for users who have implemented a custom server installer.
 
+Ask questions here: https://github.com/williamboman/nvim-lsp-installer/discussions/619
+
 # Async infrastructure changes
 
 Asynchronous code execution capabilities was recently added to nvim-lsp-installer. Under the hood it leverages Lua coroutines to suspend asynchronous code until it resolves (similar to `async/await` in JavaScript, but without the keywords). This is currently opt-in by specifying an `async = true` property in the `Server` constructor args (soon this will become the default mode).
