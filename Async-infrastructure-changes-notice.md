@@ -27,7 +27,7 @@ local function installer(ctx)
 
     ctx.stdio_sink.stdout "I will do some cool stuff now.\n"
 
-    -- We can also make use of the async std functions in nvim-lsp-installer.core.managers.std
+    -- We can also, for example, make use of the async std functions in nvim-lsp-installer.core.managers.std
     std.download_file("https://some.url/file.zip", "file.zip")
     std.unzip("file.zip", ".")
 end
