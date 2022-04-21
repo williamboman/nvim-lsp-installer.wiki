@@ -20,7 +20,7 @@ local function installer(ctx)
     ctx.spawn.bash { "-c", 'echo "Hello $WORLD"', env = { WORLD = "World!" } }
 
     -- We can use normal Lua control primitives, for example catching erroneous exit codes.
-    ctx.stdio_sink.stderr "I will spawn a command that will fail."
+    ctx.stdio_sink.stderr "I will spawn a command that will fail.\n"
     pcall(function ()
         ctx.spawn.bash { "-c", "exit 1" }
     end)
