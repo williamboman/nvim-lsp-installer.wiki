@@ -4,9 +4,9 @@ This document is intended for users who have implemented a custom server install
 
 Asynchronous code execution capabilities was recently added to nvim-lsp-installer. Under the hood it leverages Lua coroutines to suspend asynchronous code until it resolves (similar to `async/await` in JavaScript, but without the keywords). This is currently opt-in by specifying an `async = true` property in the `Server` constructor args (soon this will become the default mode).
 
-As a result of this, all core installers (`std`, `npm`, `pip3`, `gem`, etc.) have been written in an asynchronous fashion. If you have custom server installers, you will have to make changes!
+As a result of this, all core installers (`std`, `npm`, `pip3`, `gem`, etc.) have been rewritten in an asynchronous fashion. If you have custom server installers, you will have to make changes!
 
-An installer is now simply just an async function that receives a single `ctx: InstallContext` argument. This `ctx` argument is then used to spawn processes, manage the working directory, accessing contextual information such as requested version (the `1.0.0` part in `:LspInstall server@1.0.0`).
+An installer is now simply just an async function that receives a single `ctx: InstallContext` argument. This `ctx` argument is used to spawn processes, manage the working directory, accessing contextual information such as requested version (the `1.0.0` part in `:LspInstall server@1.0.0`), and print feedback messages to the stdout/stderr sinks/outlets.
 
 The following is an example snippet of an asynchronous installer function that spawns two `bash` processes, and then downloads and unzips a file:
 
@@ -20,9 +20,12 @@ local function installer(ctx)
     ctx.spawn.bash { "-c", 'echo "Hello $WORLD"', env = { WORLD = "World!" } }
 
     -- We can use normal Lua control primitives, for example catching erroneous exit codes.
+    ctx.stdio_sink.stderr "I will spawn a command that will fail."
     pcall(function ()
         ctx.spawn.bash { "-c", "exit 1" }
     end)
+
+    ctx.stdio_sink.stdout "I will do some cool stuff now.\n"
 
     -- We can also make use of the async std functions in nvim-lsp-installer.core.managers.std
     std.download_file("https://some.url/file.zip", "file.zip")
@@ -64,7 +67,7 @@ index 34e37b6..e58fe5e 100644
 
 ## Installers that run custom commands
 
-If you have custom servers that run custom commands (either via the `std` installer or by entirely spawning custom commands), you will require to make some more fundamental changes. Refer to the source code as well as the introduction text on this page!
+If you have custom servers that run custom commands (either via the `std` installer functions or by spawning custom commands), you will be required to make some more fundamental changes. Refer to the [source code](https://github.com/williamboman/nvim-lsp-installer/tree/main/lua/nvim-lsp-installer/core/managers), [tests](https://github.com/williamboman/nvim-lsp-installer/blob/main/tests/core/managers/), as well as the introduction text on this page!
 
 Examples:
 
@@ -95,7 +98,7 @@ index ec1e051..0d2c587 100644
 -        std.download_file("https://my.url/file.zip", "file.zip"),
 +    async = true,
 +    installer = function (ctx)
-+        ctx.bash { "-c", 'echo "Hello World!"', env = { HELLO = "World!" } }
++        ctx.spawn.bash { "-c", 'echo "Hello World!"', env = { HELLO = "World!" } }
 +        std.download_file("https://my.url/file.zip", "file.zip")
          std.unzip("file.zip")
 -    },
