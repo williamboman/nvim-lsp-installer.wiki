@@ -18,8 +18,13 @@ autocmd FileType lsp-installer wincmd L | call s:deregister_autocmd()
 
 ## Changing the border of the popup window
 
-You can leverage the `FileType` autocmd to customize the window options for the `lsp-installer` window, like so:
+Provide the border style you'd like during setup:
 
 ```vim
-autocmd FileType lsp-installer lua vim.api.nvim_win_set_config(0, { border = "none" })
+require("nvim-lsp-installer").setup {
+  ui = {
+    -- The border to use for the UI window. Accepts same border values as |nvim_open_win()|.
+    border = "rounded"
+  }
+}
 ```
