@@ -20,7 +20,7 @@ autocmd FileType lsp-installer wincmd L | call s:deregister_autocmd()
 
 Provide the border style you'd like during setup:
 
-```vim
+```lua
 require("nvim-lsp-installer").setup {
   ui = {
     -- The border to use for the UI window. Accepts same border values as |nvim_open_win()|.
